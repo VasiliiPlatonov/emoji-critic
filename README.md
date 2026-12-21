@@ -1,5 +1,7 @@
 # Emoji Critic
 
+**Демо на GitHub Pages:** [открыть приложение](https://vasiliiplatonov.github.io/emoji-critic/).
+
 Небольшое React SPA для изучения клиентской маршрутизации. Тематика сайта — обзоры эмодзи. Приложение содержит главную страницу, список обзоров с динамическими маршрутами и информационные разделы.
 
 ## Возможности
@@ -15,7 +17,7 @@
 ## Технологии
 
 - React и JSX.
-- React Router DOM: BrowserRouter, Routes, Route, NavLink, Link, Outlet, useParams, useNavigate.
+- React Router DOM: HashRouter, Routes, Route, NavLink, Link, Outlet, useParams, useNavigate.
 - JavaScript, CSS, Vite и Oxlint.
 - Демонстрационные данные находятся в исходном коде и не требуют внешнего API.
 
@@ -23,20 +25,20 @@
 
 | Путь | Раздел |
 |---|---|
-| / | Главная |
-| /reviews | Список обзоров |
-| /reviews/smile | Обзор улыбки |
-| /reviews/heart | Обзор сердца |
-| /about-me | Обо мне |
-| /about-me/my-story | Моя история |
-| /about-me/hobbies | Увлечения |
-| /about-me/contact | Контакты |
-| /about-us | О нас |
+| #/ | Главная |
+| #/reviews | Список обзоров |
+| #/reviews/smile | Обзор улыбки |
+| #/reviews/heart | Обзор сердца |
+| #/about-me | Обо мне |
+| #/about-me/my-story | Моя история |
+| #/about-me/hobbies | Увлечения |
+| #/about-me/contact | Контакты |
+| #/about-us | О нас |
 | Любой неизвестный путь | 404 |
 
 ## Структура
 
-- `src/main.jsx` — запуск приложения внутри BrowserRouter.
+- `src/main.jsx` — запуск приложения внутри HashRouter.
 - `src/components/App.jsx` — описание маршрутов и страницы.
 - `src/components/Header.jsx` — меню.
 - `src/components/Dashboard.jsx` — главная страница.
@@ -53,7 +55,7 @@ npm run dev
 
 Откройте адрес из вывода Vite. Для сборки выполните `npm run build`, для просмотра — `npm run preview`, для проверки — `npm run lint`.
 
-При размещении на обычном веб-сервере необходимо настроить возврат index.html для маршрутов SPA, чтобы прямые ссылки и перезагрузка страниц работали.
+HashRouter хранит путь после символа #. Например, ссылка /#/reviews работает непосредственно на GitHub Pages, включая перезагрузку страницы.
 
 ## Скриншоты
 
@@ -65,3 +67,7 @@ npm run dev
 
 Практика дополнительного модуля по React Router.
 
+
+## Публикация
+
+При каждом обновлении ветки main GitHub Actions собирает приложение и публикует dist на GitHub Pages.
